@@ -1,3 +1,5 @@
+> **08/12/2026:** o site passou a ter um único produto, o Homem de Governo. O texto atual da home está em index.html e o da página do programa em homem-de-governo.html (base: PDF de apresentação de 04/12). O texto abaixo é histórico.
+
 # Home — texto aprovado
 
 Status: **fechado** (aprovado pelo Claudio). Nenhuma menção a "Febracis" na home. Ela aparece só no Sobre mim (história completa) e no Mente Blindada, como reforço.

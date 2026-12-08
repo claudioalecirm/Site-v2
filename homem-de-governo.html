@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homem de Governo · Mentoria anual com Claudio Alecrim</title>
+<meta name="description" content="Um ano de conselho pessoal para o homem que decide. Diagnóstico, Plano de Futuro, Trilha Pessoal, 24 encontros presenciais e Dias de Governo.">
+<meta property="og:title" content="Homem de Governo · Mentoria anual com Claudio Alecrim">
+<meta property="og:description" content="Um ano de conselho pessoal para o homem que decide. Diagnóstico, Plano de Futuro, Trilha Pessoal, 24 encontros presenciais e Dias de Governo.">
+<meta property="og:image" content="https://www.claudioalecrim.com.br/img/claudio-terno-azul.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#100f0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .hg-hero { padding: clamp(160px, 18vw, 220px) 0 clamp(80px, 10vw, 120px); text-align: center; border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(200,169,110,.08), transparent 70%), var(--bg); }
+  .hg-hero .kicker::before { display: none; }
+  .hg-hero h1 { font-size: clamp(48px, 8vw, 96px); line-height: 1; }
+  .hg-hero .sub { margin: 26px auto 0; max-width: 20em; font: italic 400 clamp(22px, 2.6vw, 28px)/1.4 var(--serif); color: var(--text); }
+  .hg-hero .btn { margin-top: 44px; }
+  .cream { background: var(--cream); color: #3a352d; }
+  .cream h2, .cream h3 { color: #100f0d; }
+  .cream h2 em { color: #8a6d36; }
+  .cream .kicker { color: #8a6d36; } .cream .kicker::before { background: #8a6d36; }
+  .cream strong { color: #100f0d; font-weight: 600; }
+  .cream .steps li { border-color: rgba(16,15,13,.12); }
+  .cream .steps li::before { color: #8a6d36; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  .promise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--gold-line); border: 1px solid var(--gold-line); }
+  .promise > div { background: var(--bg); padding: clamp(32px, 4vw, 44px); }
+  .promise .n { font: 400 28px/1 var(--serif); color: var(--gold); margin-bottom: 22px; }
+  .promise h3 { margin-bottom: 12px; } .promise p { margin: 0; font-size: 16px; }
+  @media (max-width: 860px) { .promise { grid-template-columns: 1fr; } }
+  .matriz-box { overflow-x: auto; }
+  .matriz { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+  .matriz th, .matriz td { padding: 20px 18px; border: 1px solid var(--gold-line); text-align: left; vertical-align: top; }
+  .matriz thead th { font: 500 12px/1 var(--sans); letter-spacing: .22em; color: var(--gold); background: var(--bg); }
+  .matriz tbody th { font: 400 22px/1.2 var(--serif); color: var(--cream); background: var(--bg-2); width: 150px; }
+  .matriz td { background: var(--bg-2); color: var(--text); }
+  .ciclos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .ciclo { border-top: 2px solid var(--gold-line); padding-top: 24px; }
+  .ciclo:first-child { border-color: var(--gold); }
+  .ciclo .m { font-size: 12px; letter-spacing: .2em; color: var(--gold); margin: 0 0 10px; }
+  .ciclo h3 { margin-bottom: 12px; }
+  .ciclo p { font-size: 16px; }
+  .ciclo .sai { font-size: 14px; color: var(--muted); margin: 0; }
+  @media (max-width: 960px) { .ciclos { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ciclos { grid-template-columns: 1fr; } }
+  .barra { display: flex; height: 10px; margin: 8px 0 28px; }
+  .tempos p { font-size: 17px; margin-bottom: 14px; }
+  .dia img { width: 100%; aspect-ratio: 16/8; object-fit: cover; margin: 6px 0 24px; }
+  .dia p { font-size: 17px; margin-bottom: 14px; }
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--gold-line); border: 1px solid var(--gold-line); }
+  .numeros > div { background: var(--bg); padding: 34px; }
+  .numeros .v { font: 400 54px/1 var(--serif); color: var(--gold); }
+  .numeros p { margin: 14px 0 0; font-size: 16px; }
+  .numeros small { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 860px) { .numeros { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .numeros { grid-template-columns: 1fr; } }
+  .linha { margin-top: 28px; font-size: 16px; }
+  .linha strong { color: var(--cream); font-weight: 500; }
+  .acordos { list-style: none; margin: 0; padding: 0; counter-reset: a; }
+  .acordos li { counter-increment: a; display: grid; grid-template-columns: 56px 1fr; gap: 4px 20px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .acordos li:last-child { border-bottom: 1px solid var(--line); }
+  .acordos li::before { content: counter(a, upper-roman); font: 400 24px/1.2 var(--serif); color: var(--gold); grid-row: span 2; }
+  .acordos h3 { font-size: 21px; }
+  .acordos p { margin: 0; font-size: 16px; }
+  .destino p { font-size: 18px; margin-bottom: 18px; }
+  .destino p strong { color: var(--gold); font-weight: 500; }
+  .destino .frase { margin-top: 36px; font: italic 400 clamp(24px, 2.6vw, 30px)/1.4 var(--serif); color: var(--cream); }
+  .mqr { border: 1px solid var(--gold-line); padding: clamp(32px, 4vw, 48px); align-self: start; }
+  .mqr h3 { font-size: 32px; margin: 0 0 18px; }
+  .mqr ul { list-style: none; margin: 0 0 22px; padding: 0; }
+  .mqr li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; }
+  .mqr .nota { font-size: 14px; color: var(--muted); margin: 0; }
+  .reserva { text-align: center; }
+  .reserva h2 { font-size: clamp(38px, 5vw, 58px); margin-bottom: 20px; }
+  .reserva .lead { margin: 0 auto 36px; }
+  .reserva .regra { max-width: 34em; margin: 32px auto 0; font-size: 14px; line-height: 1.7; color: #5a5246; }
+  .reserva .wa { margin-top: 18px; font-size: 15px; }
+  .cream .btn { background: #100f0d; color: var(--cream); border-color: #100f0d; }
+  .cream .btn:hover { background: transparent; color: #100f0d; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand">CLAUDIO ALECRIM<span>Mentor de Homens</span></a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links">
+      <a href="/homem-de-governo" aria-current="page">Homem de Governo</a>
+      <a href="/sobre">Sobre</a>
+      <a href="https://mesadegoverno.com.br">Mesa de Governo</a>
+      <a href="/area" class="nav-area">Área do mentorado</a>
+      <a href="/conversa" class="btn">Quero conversar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hg-hero">
+    <div class="wrap">
+      <p class="kicker reveal">Mentoria anual · Tríade Humana</p>
+      <h1 class="reveal">Homem de <em>Governo</em></h1>
+      <p class="sub reveal">Um ano de conselho pessoal para o homem que decide.</p>
+      <div class="reveal"><a href="/conversa" class="btn">Quero conversar com o Claudio</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="kicker">Para quem é</p>
+        <h2>Para o homem que quer governar bem a <em>própria vida.</em></h2>
+        <p class="lead" style="margin-top:28px">O Homem de Governo é para o homem que quer crescer como pessoa, resolver o que está travado e governar bem as quatro áreas da vida: Deus, ele mesmo, a família e os negócios.</p>
+        <p class="lead">Homens me procuram para um café ou uma ligação quando um desafio aparece. Colocam a situação na mesa, eu olho de fora, faço perguntas, e eles saem com outra perspectiva. O Homem de Governo transforma essa conversa em um ano inteiro de acompanhamento.</p>
+      </div>
+      <div class="photo-frame reveal"><img src="/img/claudio-close.jpg" alt="Claudio Alecrim, mãos juntas, olhar firme" loading="lazy" width="842" height="1052"></div>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap grid2">
+      <div class="reveal">
+        <p class="kicker">O que é</p>
+        <h2>Um conselheiro pessoal ao seu lado por <em>12 meses.</em></h2>
+        <p style="margin-top:28px;font-size:18px">Não é um curso nem uma consultoria. É um ano com um conselheiro pessoal: alguém de fora, com visão espiritual e estratégica, que senta com você, olha a sua vida inteira e te ajuda a decidir melhor.</p>
+        <p style="font-size:18px">Juntos, desenhamos o seu <strong>Plano de Futuro</strong>: para onde você quer levar a sua vida nos próximos anos, com Deus, consigo, com a família e nos negócios. A partir dele, estabelecemos o caminho e as decisões do seu ano.</p>
+      </div>
+      <div class="reveal">
+        <p class="kicker">Nos nossos encontros eu faço três coisas</p>
+        <ol class="steps">
+          <li><h3>Analiso de fora</h3><p>Vejo a situação sem o peso emocional que você carrega dentro dela.</p></li>
+          <li><h3>Faço as perguntas certas</h3><p>Muitas vezes a resposta já está em você, e a pergunta revela uma nova perspectiva ou um posicionamento que você ainda não tinha visto.</p></li>
+          <li><h3>Trago estratégia</h3><p>Quando falta um caminho, eu mostro opções que você ainda não considerou, sempre alinhadas ao Plano de Futuro.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal" style="max-width:820px">
+        <p class="kicker">A promessa</p>
+        <h2>Em 12 meses, você toma decisões com mais clareza, mais rapidez e <em>no lugar certo.</em></h2>
+        <p>Diante de Deus, de si mesmo, da sua família e da sua empresa.</p>
+      </div>
+      <div class="promise reveal">
+        <div><div class="n">I</div><h3>Posicionamento</h3><p>Você ocupa o lugar certo em cada papel: filho de Deus, marido, pai e líder.</p></div>
+        <div><div class="n">II</div><h3>Clareza e direção</h3><p>Você sabe onde está e para onde está indo.</p></div>
+        <div><div class="n">III</div><h3>Agilidade na decisão</h3><p>Você para de adiar o que já sabe que precisa fazer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-head reveal" style="max-width:760px">
+        <p class="kicker">A Matriz de Governo</p>
+        <h2>4 pilares, 3 dimensões, <em>12 territórios.</em></h2>
+        <p>Cada homem vive uma fase e uma história diferentes. Por isso o Homem de Governo tem um ritmo fixo e um conteúdo que se adapta a você. Cada homem percorre esses territórios em um caminho próprio.</p>
+      </div>
+      <div class="matriz-box reveal">
+        <table class="matriz">
+          <thead><tr><th scope="col"><span class="sr-only">Pilar</span></th><th scope="col">ESPÍRITO</th><th scope="col">ALMA</th><th scope="col">CORPO</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Deus</th><td>Intimidade e direção</td><td>Fé, confiança e ansiedade</td><td>Jejum, descanso e silêncio</td></tr>
+            <tr><th scope="row">Consigo</th><td>Identidade e propósito</td><td>Emoções, reações e padrões</td><td>Saúde, energia, treino e sono</td></tr>
+            <tr><th scope="row">Família</th><td>Sacerdócio no lar</td><td>Casamento, comunicação e paternidade</td><td>Presença, tempo e rotina da casa</td></tr>
+            <tr><th scope="row">Negócios</th><td>Chamado e mordomia</td><td>Liderança, conflitos e pressão</td><td>Ritmo de trabalho, agenda e limites</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap grid2">
+      <div class="reveal">
+        <p class="kicker">Estrutura sem engessar</p>
+        <h2>Um caminho desenhado <em>para você.</em></h2>
+      </div>
+      <ol class="steps reveal">
+        <li><h3>Diagnóstico de entrada</h3><p>O ponto de partida da jornada. Um processo único e profundo, que revela o que o dia a dia faz passar despercebido: padrões repetidos, prioridades fora do lugar e áreas que pedem atenção antes de virarem crise.</p></li>
+        <li><h3>Trilha Pessoal</h3><p>A partir do diagnóstico e do seu Plano de Futuro, eu desenho o caminho do seu ano: quais territórios trabalhar, em que ordem e com que intensidade. A prioridade certa nem sempre é a que parece mais urgente.</p></li>
+        <li><h3>Revisão trimestral</h3><p>A cada ciclo, a trilha é recalibrada com base na sua evolução e no que a vida trouxe.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">O ano</p>
+        <h2>Quatro ciclos de <em>três meses.</em></h2>
+        <p>Cada ciclo termina com uma revisão do seu Placar de Governo.</p>
+      </div>
+      <div class="ciclos reveal">
+        <div class="ciclo"><p class="m">MESES 1 A 3</p><h3>Raio-X</h3><p>Enxergar com clareza onde você está, definir para onde quer ir e ter o mapa do seu ano.</p><p class="sai">Você sai com o Plano de Futuro, o Mapa de Governo e a Trilha Pessoal.</p></div>
+        <div class="ciclo"><p class="m">MESES 4 A 6</p><h3>Reposicionamento</h3><p>Ocupar o lugar certo nas áreas que mais pedem a sua presença.</p><p class="sai">Você sai com as primeiras mudanças consolidadas e o Placar revisado.</p></div>
+        <div class="ciclo"><p class="m">MESES 7 A 9</p><h3>Construção</h3><p>Transformar as mudanças em uma rotina que se sustenta.</p><p class="sai">Você sai com a nova rotina e o Placar revisado.</p></div>
+        <div class="ciclo"><p class="m">MESES 10 A 12</p><h3>Governo</h3><p>Decidir com segurança e autonomia, com o método incorporado.</p><p class="sai">Você sai com o Placar final e o plano do próximo ano.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap grid2">
+      <div class="tempos reveal">
+        <p class="kicker">A cada 15 dias</p>
+        <h2>Um encontro presencial em <em>três tempos.</em></h2>
+        <p style="margin:20px 0 24px;color:#5a5246">Cerca de 2 horas, frente a frente. São 24 encontros no ano.</p>
+        <div class="barra" aria-hidden="true"><span style="flex:6;background:#100f0d"></span><span style="flex:3;background:#8a6d36"></span><span style="flex:1;background:#c8a96e"></span></div>
+        <p><strong>60% Mesa aberta.</strong> O que você trouxe da vida real. Aqui eu sou o seu conselheiro.</p>
+        <p><strong>30% Tema da trilha.</strong> Um ensino sobre o território que você está trabalhando.</p>
+        <p><strong>10% Movimento da quinzena.</strong> Uma ação prática e verificável, que é a primeira pauta do encontro seguinte.</p>
+      </div>
+      <div class="dia reveal">
+        <p class="kicker">Uma vez por mês</p>
+        <h2>Dia de <em>Governo</em></h2>
+        <p style="margin-top:20px;color:#5a5246">Um tempo a mais com você, do jeito que o seu momento pedir. Você escolhe o formato:</p>
+        <img src="/img/familia.jpg" alt="Família reunida" loading="lazy">
+        <p><strong>Programa em família.</strong> Quando o momento pedir mais integração em casa: um piquenique, uma tarde no parque, um encontro leve com ensinamentos para toda a família.</p>
+        <p><strong>Um dia ao seu lado.</strong> Eu acompanho um dia da sua rotina, no trabalho ou fora dele, para enxergar de perto o que a conversa não mostra.</p>
+        <p><strong>Corpo em movimento.</strong> Um treino, uma corrida ou uma trilha juntos, com conversa pelo caminho.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">O que está incluído</p>
+        <h2>O seu ano, <em>em números.</em></h2>
+      </div>
+      <div class="numeros reveal">
+        <div><div class="v">24</div><p>Encontros individuais<small>Presenciais, a cada 15 dias, cerca de 2 horas.</small></p></div>
+        <div><div class="v">12</div><p>Dias de Governo<small>Um por mês, no formato que você escolher.</small></p></div>
+        <div><div class="v">4</div><p>Encontros em grupo<small>Um por trimestre, com atividade física e uma mesa entre os homens da turma.</small></p></div>
+        <div><div class="v">4</div><p>Placares de Governo<small>A sua evolução medida pelo que você faz, pelo olhar de fora e pela sua própria leitura.</small></p></div>
+        <div><div class="v">1</div><p>Diagnóstico, Plano de Futuro e Trilha<small>O Mapa de Governo dos 12 territórios e o caminho até o seu futuro.</small></p></div>
+        <div><div class="v">1</div><p>Palestra para a sua equipe<small>No momento do ano que fizer mais sentido.</small></p></div>
+      </div>
+      <p class="linha reveal"><strong>Linha direta:</strong> WhatsApp ou ligação, aberta 24 horas para o urgente, com retorno em até 12 horas.</p>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap grid2">
+      <div class="reveal">
+        <p class="kicker">Nossos acordos</p>
+        <h2>Para o ano funcionar bem <em>para os dois.</em></h2>
+      </div>
+      <ol class="acordos reveal">
+        <li><h3>Eu formo o líder, não faço a gestão da empresa</h3><p>Meu papel é cuidar de você como pessoa e como líder. Não faço consultoria de processos, finanças ou operação.</p></li>
+        <li><h3>A linha direta é para o que não pode esperar</h3><p>Aberta 24 horas, com retorno em até 12 horas. O que pode esperar vira pauta do próximo encontro.</p></li>
+        <li><h3>O Movimento da quinzena é compromisso</h3><p>O resultado do ano depende do que você faz entre os encontros.</p></li>
+        <li><h3>Tudo o que você compartilha fica entre nós</h3><p>Nos encontros em grupo, cada um decide o que quer abrir.</p></li>
+        <li><h3>Agenda</h3><p>Encontros desmarcados com menos de 24 horas de antecedência não são repostos, salvo imprevisto real.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap grid2">
+      <div class="destino reveal">
+        <p class="kicker">O destino</p>
+        <h2 style="margin-bottom:36px">Como você <em>termina o ano</em></h2>
+        <p><strong>Com Deus.</strong> Você tem direção e decide em paz, não na ansiedade.</p>
+        <p><strong>Consigo.</strong> Você conhece as próprias reações e já não é governado por elas. O corpo acompanha, com energia e rotina.</p>
+        <p><strong>Na família.</strong> Você está presente de verdade e ocupa o seu lugar em casa.</p>
+        <p><strong>Nos negócios.</strong> Você lidera com clareza e deixa de carregar tudo sozinho.</p>
+        <p class="frase">Um Homem de Governo é livre para decidir e leve na forma de viver.</p>
+      </div>
+      <aside class="mqr reveal">
+        <p class="kicker">Opcional · Para caminhar juntos</p>
+        <h3>Mulher que Reina</h3>
+        <p>Um acompanhamento com Daniela Alecrim para a sua esposa. Quando o homem muda, a casa inteira sente. O Mulher que Reina convida a sua esposa a viver o mesmo processo, para que vocês caminhem no mesmo passo e manifestem juntos a visão de futuro da família.</p>
+        <ul>
+          <li>Diagnóstico de entrada</li>
+          <li>Mapa do caminho</li>
+          <li>2 encontros presenciais por mês com a Daniela</li>
+          <li>Alinhamento trimestral e linha direta</li>
+        </ul>
+        <p class="nota">É um convite para ela, nunca uma obrigação. O que ela compartilha com a Daniela fica com a Daniela, assim como o que você compartilha comigo fica comigo.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec cream reserva">
+    <div class="wrap">
+      <p class="kicker reveal" style="justify-content:center">Vagas limitadas</p>
+      <h2 class="reveal">Eu escolho <em>governar.</em></h2>
+      <p class="lead reveal">Início em janeiro de 2027 · 12 meses. O investimento e as condições, conversamos pessoalmente.</p>
+      <div class="reveal"><a href="/conversa" class="btn">Quero conversar com o Claudio</a></div>
+      <p class="wa reveal"><a href="https://wa.me/5543996694899?text=Ol%C3%A1%2C%20Claudio.%20Quero%20conversar%20sobre%20o%20Homem%20de%20Governo." style="color:#8a6d36;border-bottom:1px solid #8a6d36">Prefiro chamar no WhatsApp</a></p>
+      <p class="regra reveal">A vaga é reservada com um sinal, que já faz parte do investimento. Se você mudar de ideia em até 7 dias após pagar o sinal, devolvo o valor integralmente em até 7 dias. Depois disso, o sinal fica como garantia da vaga separada para você.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <a href="/" class="brand">CLAUDIO ALECRIM<span>Mentor de Homens</span></a>
+      <nav class="footer-links">
+        <a href="/homem-de-governo">Homem de Governo</a>
+        <a href="/sobre">Sobre</a>
+        <a href="https://mesadegoverno.com.br">Mesa de Governo</a>
+        <a href="https://instagram.com/claudioalecrim">Instagram</a>
+        <a href="https://wa.me/5543996694899">WhatsApp</a>
+        <a href="/area">Área do mentorado</a>
+        <a href="/area/privacidade">Privacidade</a>
+      </nav>
+    </div>
+    <p class="footer-base">© Claudio Alecrim · Tríade Humana · Londrina, PR</p>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>

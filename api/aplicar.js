@@ -1,6 +1,7 @@
 /**
  * Claudio Alecrim | Aplicações do site
- * Recebe o formulário de /aplicar, salva no Supabase e avisa o Claudio por e-mail e WhatsApp.
+ * Recebe o formulário de /conversa (Homem de Governo), salva no Supabase e avisa o Claudio por e-mail e WhatsApp.
+ * As opções antigas (Governo Pessoal, Mesa de Decisão, Mente Blindada) seguem aceitas só para não quebrar envios em cache.
  * Sem dependências (fetch nativo do Node 18+).
  *
  * Variáveis de ambiente (Vercel > Project > Settings > Environment Variables):
@@ -10,7 +11,7 @@
  *   CALLMEBOT_PHONE             número do Claudio com DDI, só dígitos (ex.: 5543999999999)
  *   CALLMEBOT_APIKEY            chave recebida do CallMeBot
  *   EMAIL_DESTINO   (opcional)  padrão: suadevolutiva@gmail.com
- *   EMAIL_REMETENTE (opcional)  padrão: Site Claudio Alecrim <onboarding@resend.dev>
+ *   EMAIL_REMETENTE (opcional)  padrão: Site Claudio Alecrim <contato@claudioalecrim.com.br>
  *
  * As três entregas são independentes: se uma falhar, as outras seguem.
  * O visitante só vê erro quando não salvou E nenhum aviso saiu.
@@ -20,17 +21,19 @@
 
 const TABELA = 'aplicacoes_site';
 const DESTINO_PADRAO = 'suadevolutiva@gmail.com';
-const REMETENTE_PADRAO = 'Site Claudio Alecrim <onboarding@resend.dev>';
+const REMETENTE_PADRAO = 'Site Claudio Alecrim <contato@claudioalecrim.com.br>';
 const PRAZO_MS = 5000;
 const TAMANHO_MAXIMO = 20000;
 
 const BUSCAS = {
+  'homem-de-governo': 'Homem de Governo',
   'governo-pessoal': 'Governo Pessoal',
   'mesa-de-decisao': 'Mesa de Decisão',
   'mente-blindada': 'Mente Blindada',
   'ainda-nao-sei': 'Ainda não sei'
 };
 const FORMATOS = { presencial: 'Presencial (Londrina)', online: 'Online' };
+const COMO_CHEGOU = { indicacao: 'Indicação de alguém', instagram: 'Instagram', 'mesa-de-governo': 'Mesa de Governo', outro: 'Outro caminho' };
 const PARTICIPANTES = { 'ate-20': 'Até 20', '21-50': '21 a 50', '51-100': '51 a 100', 'acima-100': 'Acima de 100' };
 
 /* ---------- utilitários ---------- */
@@ -102,6 +105,7 @@ function linhasDetalhe(l) {
   if (l.busca === 'mente-blindada') {
     itens.push(['Empresa', l.empresa], ['Cargo', l.cargo], ['Participantes', PARTICIPANTES[l.participantes]], ['Maior desafio da equipe', l.desafio_equipe]);
   } else {
+    itens.push(['Como chegou', COMO_CHEGOU[l.como_chegou]]);
     itens.push(['Formato', FORMATOS[l.formato]], ['O que o trouxe até aqui', l.motivo], ['Disposição', l.disposicao === null ? null : `${l.disposicao}/10`]);
   }
   return itens.filter((i) => i[1] !== null && i[1] !== undefined && i[1] !== '');
@@ -116,7 +120,8 @@ function textoWhatsapp(l) {
     partes.push(`${l.empresa} (${l.cargo}) · ${PARTICIPANTES[l.participantes] || '-'} pessoas`);
     partes.push(`"${resumo(l.desafio_equipe, 160)}"`);
   } else {
-    partes.push(`"${resumo(l.motivo, 160)}"${l.disposicao !== null ? ` · Disposição: ${l.disposicao}/10` : ''}`);
+    if (l.como_chegou) partes.push(`Chegou por: ${COMO_CHEGOU[l.como_chegou]}`);
+    if (l.motivo) partes.push(`"${resumo(l.motivo, 160)}"${l.disposicao !== null ? ` · Disposição: ${l.disposicao}/10` : ''}`);
   }
   partes.push(`Responder: https://wa.me/${l.whatsapp.replace(/\D/g, '').replace(/^(?!55)/, '55')}`);
   return partes.join('\n');
@@ -246,6 +251,7 @@ module.exports = async function handler(req, res) {
     cidade: txt(c.cidade, 120),
     consentimento: true,
     origem: txt(c.origem, 200),
+    como_chegou: COMO_CHEGOU[c.como_chegou] ? c.como_chegou : null,
     formato: !empresa && FORMATOS[c.formato] ? c.formato : null,
     motivo: !empresa ? txt(c.motivo, 2000) : null,
     disposicao: !empresa && Number.isInteger(disp) && disp >= 0 && disp <= 10 ? disp : null,

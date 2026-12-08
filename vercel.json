@@ -2,28 +2,121 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "crons": [
-    { "path": "/api/aplicar", "schedule": "0 12 * * *" }
+    {
+      "path": "/api/aplicar",
+      "schedule": "0 12 * * *"
+    }
   ],
   "rewrites": [
-    { "source": "/area", "destination": "https://diagnostico-governo.vercel.app/area" },
-    { "source": "/area/:path*", "destination": "https://diagnostico-governo.vercel.app/area/:path*" }
+    {
+      "source": "/area",
+      "destination": "https://diagnostico-governo.vercel.app/area"
+    },
+    {
+      "source": "/area/:path*",
+      "destination": "https://diagnostico-governo.vercel.app/area/:path*"
+    }
   ],
   "redirects": [
-    { "source": "/mesadegoverno", "destination": "https://mesadegoverno.com.br", "permanent": false },
-    { "source": "/lista_mesadegoverno", "destination": "https://mesadegoverno.com.br", "permanent": false },
-    { "source": "/governopessoal", "destination": "/mentoria", "permanent": false },
-    { "source": "/homemespiritual", "destination": "/mentoria", "permanent": false },
-    { "source": "/interesse", "destination": "/aplicar", "permanent": false },
-    { "source": "/Interesse", "destination": "/aplicar", "permanent": false },
-    { "source": "/pontoderuptura", "destination": "/", "permanent": false },
-    { "source": "/lista-ruptura", "destination": "/", "permanent": false },
-    { "source": "/lista_ruptura", "destination": "/", "permanent": false },
-    { "source": "/PDR", "destination": "/", "permanent": false },
-    { "source": "/pdr", "destination": "/", "permanent": false },
-    { "source": "/Forms", "destination": "/", "permanent": false },
-    { "source": "/Formulario", "destination": "/", "permanent": false },
-    { "source": "/expectativa", "destination": "/", "permanent": false },
-    { "source": "/feedback", "destination": "/", "permanent": false },
-    { "source": "/obrigado", "destination": "/", "permanent": false }
+    {
+      "source": "/mentoria",
+      "destination": "/homem-de-governo",
+      "permanent": false
+    },
+    {
+      "source": "/treinamentos",
+      "destination": "/homem-de-governo",
+      "permanent": false
+    },
+    {
+      "source": "/governopessoal",
+      "destination": "/homem-de-governo",
+      "permanent": false
+    },
+    {
+      "source": "/homemespiritual",
+      "destination": "/homem-de-governo",
+      "permanent": false
+    },
+    {
+      "source": "/homemdegoverno",
+      "destination": "/homem-de-governo",
+      "permanent": false
+    },
+    {
+      "source": "/aplicar",
+      "destination": "/conversa",
+      "permanent": false
+    },
+    {
+      "source": "/interesse",
+      "destination": "/conversa",
+      "permanent": false
+    },
+    {
+      "source": "/Interesse",
+      "destination": "/conversa",
+      "permanent": false
+    },
+    {
+      "source": "/mesadegoverno",
+      "destination": "https://mesadegoverno.com.br",
+      "permanent": false
+    },
+    {
+      "source": "/lista_mesadegoverno",
+      "destination": "https://mesadegoverno.com.br",
+      "permanent": false
+    },
+    {
+      "source": "/pontoderuptura",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/lista-ruptura",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/lista_ruptura",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/PDR",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pdr",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/Forms",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/Formulario",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/expectativa",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/feedback",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/obrigado",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
