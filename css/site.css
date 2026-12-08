@@ -221,3 +221,10 @@ section { position: relative; }
 .wide-img { margin: 0 0 56px; }
 .wide-img img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
 @media (max-width: 760px) { .wide-img img { aspect-ratio: 4 / 3; } }
+
+/* Área do mentorado: discreto, para quem já é mentorado */
+.nav-links a { white-space: nowrap; }
+.nav-links .nav-area { color: var(--gold); border: 1px solid rgba(200,169,110,.45); padding: 12px 16px; }
+.nav-links .nav-area:hover { border-color: var(--gold); }
+@media (min-width: 901px) and (max-width: 1240px) { .nav-links { gap: 20px; } .nav-links a { font-size: 12px; letter-spacing: 0.1em; } .nav-links .btn { padding: 13px 18px; } }
+@media (max-width: 900px) { .nav-links .nav-area { border: 0; border-bottom: 1px solid var(--line); padding: 18px 0; } }

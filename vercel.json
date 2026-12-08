@@ -4,6 +4,10 @@
   "crons": [
     { "path": "/api/aplicar", "schedule": "0 12 * * *" }
   ],
+  "rewrites": [
+    { "source": "/area", "destination": "https://diagnostico-governo.vercel.app/area" },
+    { "source": "/area/:path*", "destination": "https://diagnostico-governo.vercel.app/area/:path*" }
+  ],
   "redirects": [
     { "source": "/mesadegoverno", "destination": "https://mesadegoverno.com.br", "permanent": false },
     { "source": "/lista_mesadegoverno", "destination": "https://mesadegoverno.com.br", "permanent": false },
